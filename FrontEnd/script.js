@@ -3,3 +3,22 @@ async function fetchWorks() {
   const response = await fetch("http://localhost:5678/api/works");
   return await response.json();
 }
+
+// 2. Afficher les travaux
+function displayWorks(works) {
+  const gallery = document.querySelector(".gallery");
+  gallery.innerHTML = "";
+
+  works.forEach(work => {
+    const figure = document.createElement("figure");
+    const img = document.createElement("img");
+    const caption = document.createElement("figcaption");
+
+    img.src = work.imageUrl;
+    caption.textContent = work.title;
+
+    figure.appendChild(img);
+    figure.appendChild(caption);
+    gallery.appendChild(figure);
+  });
+}
