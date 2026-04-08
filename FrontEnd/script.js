@@ -22,3 +22,11 @@ function displayWorks(works) {
     gallery.appendChild(figure);
   });
 }
+
+// Point d'entrée de l'application
+async function init() {
+  const works = await fetchWorks();
+  displayWorks(works);
+}
+
+init();
