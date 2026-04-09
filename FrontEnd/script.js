@@ -38,3 +38,11 @@ const filtersContainer = document.createElement("div");
 filtersContainer.classList.add("filters");
 
 portfolioSection.insertBefore(filtersContainer, gallery);
+
+// --- Bouton Tous ---
+const btnTous = document.createElement("button");
+btnTous.textContent = "Tous";
+btnTous.classList.add("filter-btn");
+btnTous.dataset.category = "0";
+
+filtersContainer.appendChild(btnTous);
