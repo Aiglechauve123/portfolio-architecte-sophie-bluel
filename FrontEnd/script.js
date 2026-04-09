@@ -30,3 +30,11 @@ async function init() {
 }
 
 init();
+
+const portfolioSection = document.querySelector("#portfolio");
+const gallery = document.querySelector(".gallery");
+
+const filtersContainer = document.createElement("div");
+filtersContainer.classList.add("filters");
+
+portfolioSection.insertBefore(filtersContainer, gallery);
