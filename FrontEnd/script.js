@@ -62,10 +62,23 @@ async function créerFiltres() {
     btn.textContent = catégorie.name;
     btn.classList.add("filter-btn");
     btn.dataset.category = catégorie.id;
-    filtersContainer.appendChild(btn);
+    filtersContainer.appendChild(btn)
   });
 } 
 
 créerFiltres();
 
+// --- Ajouter les événements de filtre ---
+filtersContainer.addEventListener("click", async (event) => {
+  if (event.target.classList.contains("filter-btn")) {
+    const categoryId = event.target.dataset.category;
+    const works = await fetchWorks();
+    if (categoryId === "0") {
+      displayWorks(works);
+    } else {
+      const filteredWorks = works.filter(work => work.categoryId == categoryId);
+      displayWorks(filteredWorks);
+    } 
+  }
+});
 
