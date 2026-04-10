@@ -31,6 +31,7 @@ async function init() {
 
 init();
 
+// --- Création des filtres ---
 const portfolioSection = document.querySelector("#portfolio");
 const gallery = document.querySelector(".gallery");
 
@@ -46,3 +47,9 @@ btnTous.classList.add("filter-btn");
 btnTous.dataset.category = "0";
 
 filtersContainer.appendChild(btnTous);
+
+// --- Récupérer les catégories ---
+async function récupérerCatégories() {
+  const response = await fetch("http://localhost:5678/api/categories");
+  return await response.json();
+}
