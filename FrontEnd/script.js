@@ -53,3 +53,19 @@ async function récupérerCatégories() {
   const response = await fetch("http://localhost:5678/api/categories");
   return await response.json();
 }
+
+// --- Créer les boutons de filtre pour chaque catégorie ---
+async function créerFiltres() {
+  const catégories = await récupérerCatégories();
+  catégories.forEach(catégorie => {
+    const btn = document.createElement("button");
+    btn.textContent = catégorie.name;
+    btn.classList.add("filter-btn");
+    btn.dataset.category = catégorie.id;
+    filtersContainer.appendChild(btn);
+  });
+} 
+
+créerFiltres();
+
+
